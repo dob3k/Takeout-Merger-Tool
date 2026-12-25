@@ -41,17 +41,17 @@ Requires Python 3.9+ and [ExifTool](https://exiftool.org). Run from a normal (no
 ```powershell
 py -m pip install pyinstaller
 
-\$et = (Get-Command exiftool -ErrorAction SilentlyContinue).Source
-\$extra = @()
+$et = (Get-Command exiftool -ErrorAction SilentlyContinue).Source
+$extra = @()
 if (Test-Path ".\app_icon.ico") {
-    \$extra += @("--icon", ".\app_icon.ico", "--add-data", ".\app_icon.ico;.")
+    $extra += @("--icon", ".\app_icon.ico", "--add-data", ".\app_icon.ico;.")
 }
-if (\$et) {
-    etDir = Split-Path et
-    \(extra += @("--add-binary", "\)et;.")
-    etFiles = Join-Path etDir "exiftool_files"
-    if (Test-Path \$etFiles) {
-        \(extra += @("--add-data", "\)etFiles;exiftool_files")
+if ($et) {
+    $etDir = Split-Path $et
+    $extra += @("--add-binary", "$et;.")
+    $etFiles = Join-Path $etDir "exiftool_files"
+    if (Test-Path $etFiles) {
+        $extra += @("--add-data", "$etFiles;exiftool_files")
     }
 }
 
