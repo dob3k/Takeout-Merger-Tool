@@ -33,6 +33,32 @@ Your original Google Takeout folder is never modified or deleted.
 
 - No paths, filenames, or scan logs are saved inside `Takeout Merger Tool.exe` or sent over the network.
 - Folder pickers open at the current user's home directory by default.
+  
+## Build from source (Windows)
+
+Requires Python 3.9+ and [ExifTool](https://exiftool.org). Run from a normal (non-administrator) PowerShell window in the folder containing `takeout_merger_v2.py`:
+
+```powershell
+py -m pip install pyinstaller
+
+\$et = (Get-Command exiftool -ErrorAction SilentlyContinue).Source
+\$extra = @()
+if (Test-Path ".\app_icon.ico") {
+    \$extra += @("--icon", ".\app_icon.ico", "--add-data", ".\app_icon.ico;.")
+}
+if (\$et) {
+    etDir = Split-Path et
+    \(extra += @("--add-binary", "\)et;.")
+    etFiles = Join-Path etDir "exiftool_files"
+    if (Test-Path \$etFiles) {
+        \(extra += @("--add-data", "\)etFiles;exiftool_files")
+    }
+}
+
+py -m PyInstaller --clean --noconfirm --onefile --noconsole --name "Takeout Merger Tool" @extra takeout_merger_v2.py
+```
+
+The standalone executable is written to `dist\Takeout Merger Tool.exe`.
 
 ## License
 
